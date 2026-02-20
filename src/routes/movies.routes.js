@@ -1,34 +1,9 @@
 import { Router } from "express";
+import { createMovie, getMovies } from "../controllers/movies.controllers.js";
 
-const movieRoute =Router();
+const movieRoute = Router();
 
-
-
-movieRoute.get("/", (req, res) => {
-  res.send("Hello World!");
-});
-
-movieRoute.get("/api/movies", (req, res) => {
-  const movies = [
-    {
-      title: "avatar",
-      director: "James Cameron",
-    },
-    {
-      title: "Intersteller",
-      director: "XYZ",
-    },
-  ];
-  res.json(movies);
-});
-
-movieRoute.post("/api/movies", (req, res, next) => {
-  const movie = req.body;
-  if (!movie.title) {
-    return next(new Error("Provide title"));
-  }
-
-  res.status(201).json({ message: "dodano film", ...movie });
-});
+movieRoute.get("/api/movies", getMovies)
+movieRoute.post("/api/movies", createMovie);
 
 export default movieRoute;
